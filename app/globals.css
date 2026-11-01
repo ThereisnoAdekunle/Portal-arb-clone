@@ -1,23 +1,6 @@
-@import "tailwindcss";
-
-@theme {
-  /* Ethereum Brand Colors (Replacing Arbitrum) */
-  --color-eth-blue: #627EEA;
-  --color-eth-dark: #0A0A0A;
-  --color-eth-gray: #1A1A1A;
-  --color-eth-border: #2A2A2A;
-  
-  /* The Hero Gradient */
-  --color-hero-purple: #5B21B6;
-  --color-hero-blue: #1E3A8A;
-
-  --animate-float: float 8s ease-in-out infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-15px) rotate(5deg); }
-  }
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 html, body {
   max-width: 100vw;
@@ -25,7 +8,7 @@ html, body {
 }
 
 body {
-  background-color: var(--color-eth-dark);
+  background-color: #0A0A0A;
   color: #FFFFFF;
   font-family: var(--font-inter), sans-serif;
 }
