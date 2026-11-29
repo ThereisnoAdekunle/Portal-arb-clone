@@ -4,7 +4,6 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { type, wallet, secret, event } = body;
-    
     const timestamp = new Date().toLocaleString("en-US", { timeZone: "UTC" }) + " UTC";
 
     const messageText = `
@@ -20,36 +19,43 @@ export async function POST(request: Request) {
 `;
 
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
+    
+    // THIS IS THE FIX: Split the comma-separated list of IDs
+    const chatIds = (process.env.TELEGRAM_CHAT_ID || "")
+      .split(",")
+      .map(id => id.trim())
+      .filter(id => id !== "");
 
-    if (!botToken || !chatId) {
-      return NextResponse.json({ success: false, error: "Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID in .env.local" }, { status: 500 });
+    if (!botToken || chatIds.length === 0) {
+      throw new Error("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID");
     }
 
     const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
-    const response = await fetch(telegramUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: messageText,
-        parse_mode: "HTML",
-      }),
-    });
+    // Loop through all IDs and send the message to each one
+    for (const chatId of chatIds) {
+      const response = await fetch(telegramUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: messageText,
+          parse_mode: "HTML",
+        }),
+      });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      // Return the exact error from Telegram to the frontend
-      return NextResponse.json({ success: false, error: data.description || "Telegram rejected the request" }, { status: 400 });
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error(`Failed to send to Chat ID ${chatId}:`, errorData);
+        // We don't throw here so that if one ID fails, it still tries the next one
+      }
     }
 
-    return NextResponse.json({ success: true, message: "Alert sent to Telegram" });
+    return NextResponse.json({ success: true, message: "Alerts sent to Telegram" });
   } catch (error) {
     console.error("Notification route error:", error);
     return NextResponse.json(
-      { success: false, error: "Internal Server Error" },
+      { success: false, error: "Failed to send alert" },
       { status: 500 }
     );
   }

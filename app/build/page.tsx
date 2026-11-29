@@ -79,7 +79,7 @@ export default function BuildPage() {
       <Navbar />
       <Sidebar />
 
-      {/* RESPONSIVE FIX: Hidden secondary sidebar on mobile */}
+      {/* Internal Sidebar for Build/Monitor */}
       <div className="hidden md:flex fixed left-20 top-16 bottom-0 w-16 flex-col items-center py-6 gap-6 border-r border-white/5 bg-[#0A0A0A]/50 backdrop-blur-md z-30">
         <button
           onClick={() => setActiveTab("build")}
@@ -105,7 +105,7 @@ export default function BuildPage() {
         </button>
       </div>
 
-      {/* RESPONSIVE FIX: Changed pl-36 to md:pl-36 and added mobile flex tabs */}
+      {/* Main Content Area */}
       <div className="flex-1 flex flex-col md:pl-36 pt-16">
         
         {/* Mobile Tabs for Build/Monitor */}
@@ -348,171 +348,167 @@ export default function BuildPage() {
               onClick={() => setIsLaunchpadOpen(false)}
               className="fixed inset-0 bg-black/80 backdrop-blur-md z-[100]"
             />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] md:w-full max-w-lg bg-[#0A0A0A] border border-white/10 rounded-3xl shadow-2xl z-[101] overflow-hidden max-h-[90vh] overflow-y-auto custom-scrollbar"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between p-4 md:p-6 border-b border-white/10 bg-[#111]">
-                <div>
-                  <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
-                    <Sparkles className="text-[#627EEA]" size={20} /> Create Your Token
-                  </h2>
-                  <p className="text-[10px] md:text-xs text-gray-400 mt-1">Launch your token on Ethereum in minutes.</p>
+            
+            {/* THE FIX: Centering Wrapper */}
+            <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none">
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="w-full max-w-lg bg-[#0A0A0A] border border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] pointer-events-auto"
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between p-4 md:p-6 border-b border-white/10 bg-[#111]">
+                  <div>
+                    <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
+                      <Sparkles className="text-[#627EEA]" size={20} /> Create Your Token
+                    </h2>
+                    <p className="text-[10px] md:text-xs text-gray-400 mt-1">Launch your token on Ethereum in minutes.</p>
+                  </div>
+                  <button onClick={() => setIsLaunchpadOpen(false)} className="p-2 hover:bg-white/10 rounded-full transition text-gray-400">
+                    <X size={20} />
+                  </button>
                 </div>
-                <button onClick={() => setIsLaunchpadOpen(false)} className="p-2 hover:bg-white/10 rounded-full transition text-gray-400">
-                  <X size={20} />
-                </button>
-              </div>
 
-              {/* Step Indicators */}
-              <div className="flex items-center px-4 md:px-6 py-3 md:py-4 border-b border-white/10 bg-black/50">
-                <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 1 ? "text-[#627EEA]" : "text-gray-600"}`}>
-                  <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 1 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>1</div>
-                  <span className="text-[10px] md:text-xs font-medium hidden sm:block">Details</span>
+                {/* Step Indicators */}
+                <div className="flex items-center px-4 md:px-6 py-3 md:py-4 border-b border-white/10 bg-black/50 shrink-0">
+                  <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 1 ? "text-[#627EEA]" : "text-gray-600"}`}>
+                    <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 1 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>1</div>
+                    <span className="text-[10px] md:text-xs font-medium hidden sm:block">Details</span>
+                  </div>
+                  <div className={`w-full h-[1px] mx-1 md:mx-2 ${launchpadStep >= 2 ? "bg-[#627EEA]" : "bg-gray-800"}`} />
+                  <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 2 ? "text-[#627EEA]" : "text-gray-600"}`}>
+                    <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 2 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>2</div>
+                    <span className="text-[10px] md:text-xs font-medium hidden sm:block">Liquidity</span>
+                  </div>
+                  <div className={`w-full h-[1px] mx-1 md:mx-2 ${launchpadStep >= 3 ? "bg-[#627EEA]" : "bg-gray-800"}`} />
+                  <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 3 ? "text-[#627EEA]" : "text-gray-600"}`}>
+                    <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 3 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>3</div>
+                    <span className="text-[10px] md:text-xs font-medium hidden sm:block">Done</span>
+                  </div>
                 </div>
-                <div className={`w-full h-[1px] mx-1 md:mx-2 ${launchpadStep >= 2 ? "bg-[#627EEA]" : "bg-gray-800"}`} />
-                <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 2 ? "text-[#627EEA]" : "text-gray-600"}`}>
-                  <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 2 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>2</div>
-                  <span className="text-[10px] md:text-xs font-medium hidden sm:block">Liquidity</span>
-                </div>
-                <div className={`w-full h-[1px] mx-1 md:mx-2 ${launchpadStep >= 3 ? "bg-[#627EEA]" : "bg-gray-800"}`} />
-                <div className={`flex-1 flex items-center gap-1 md:gap-2 ${launchpadStep >= 3 ? "text-[#627EEA]" : "text-gray-600"}`}>
-                  <div className={`w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center text-[10px] md:text-xs font-bold ${launchpadStep >= 3 ? "bg-[#627EEA] text-white" : "bg-gray-800"}`}>3</div>
-                  <span className="text-[10px] md:text-xs font-medium hidden sm:block">Done</span>
-                </div>
-              </div>
 
-              {/* Body Content */}
-              <div className="p-4 md:p-6">
-                <AnimatePresence mode="wait">
-                  {launchpadStep === 1 && (
-                    <motion.div key="step1" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-4">
-                      <div>
-                        <label className="text-xs text-gray-400 mb-1 block">Token Name</label>
-                        <input type="text" placeholder="e.g. Moon Token" value={tokenData.name} onChange={(e) => setTokenData({...tokenData, name: e.target.value})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA]" />
-                      </div>
-                      <div>
-                        <label className="text-xs text-gray-400 mb-1 block">Ticker Symbol</label>
-                        <input type="text" placeholder="e.g. MOON" value={tokenData.symbol} onChange={(e) => setTokenData({...tokenData, symbol: e.target.value.toUpperCase()})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA] font-mono" maxLength={8} />
-                      </div>
-                      <div>
-                        <label className="text-xs text-gray-400 mb-1 block">Description</label>
-                        <textarea placeholder="What is your token about?" value={tokenData.desc} onChange={(e) => setTokenData({...tokenData, desc: e.target.value})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA] h-20 md:h-24 resize-none" />
-                      </div>
-                      <div>
-                        <label className="text-xs text-gray-400 mb-1 block">Token Logo</label>
-                        
-                        <div 
-                          onClick={() => fileInputRef.current?.click()}
-                          className="border-2 border-dashed border-white/10 rounded-xl p-4 md:p-6 flex flex-col items-center justify-center cursor-pointer hover:border-[#627EEA]/50 transition bg-black/30 relative overflow-hidden group"
-                        >
-                          {tokenData.logoUrl ? (
-                            <div className="flex flex-col items-center z-10">
-                              <img src={tokenData.logoUrl} alt="Logo Preview" className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover mb-2 border border-white/20" />
-                              <span className="text-xs text-green-400 font-medium">Logo Uploaded</span>
-                              <span className="text-[10px] text-gray-500 mt-1 truncate max-w-[150px] md:max-w-[200px]">{tokenData.logoName}</span>
-                              <span className="text-[10px] text-[#627EEA] mt-2 opacity-0 group-hover:opacity-100 transition">Click to change</span>
-                            </div>
-                          ) : (
-                            <>
-                              <UploadCloud size={20} className="text-gray-500 mb-2" />
-                              <span className="text-xs text-gray-300">Click to upload logo</span>
-                              <span className="text-[10px] text-gray-600 mt-1">SVG, PNG, JPG (max 800x800px)</span>
-                            </>
-                          )}
-                          
-                          <input 
-                            type="file" 
-                            accept="image/*" 
-                            ref={fileInputRef} 
-                            onChange={handleLogoUpload} 
-                            className="hidden" 
-                          />
+                {/* Scrollable Body Content */}
+                <div className="p-4 md:p-6 overflow-y-auto custom-scrollbar flex-1">
+                  <AnimatePresence mode="wait">
+                    {launchpadStep === 1 && (
+                      <motion.div key="step1" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-4">
+                        <div>
+                          <label className="text-xs text-gray-400 mb-1 block">Token Name</label>
+                          <input type="text" placeholder="e.g. Moon Token" value={tokenData.name} onChange={(e) => setTokenData({...tokenData, name: e.target.value})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA]" />
                         </div>
-                      </div>
-                      
-                      <button onClick={nextStep} className="w-full bg-[#627EEA] text-white py-2.5 md:py-3 rounded-xl font-bold mt-2 md:mt-4 hover:bg-blue-500 transition text-sm md:text-base">
-                        Continue to Liquidity
-                      </button>
-                    </motion.div>
-                  )}
-
-                  {launchpadStep === 2 && (
-                    <motion.div key="step2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-5 md:space-y-6">
-                      <div className="text-center mb-4 md:mb-6">
-                        <div className="w-12 h-12 md:w-16 md:h-16 bg-[#627EEA]/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                          <Database className="text-[#627EEA]" size={24} />
+                        <div>
+                          <label className="text-xs text-gray-400 mb-1 block">Ticker Symbol</label>
+                          <input type="text" placeholder="e.g. MOON" value={tokenData.symbol} onChange={(e) => setTokenData({...tokenData, symbol: e.target.value.toUpperCase()})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA] font-mono" maxLength={8} />
                         </div>
-                        <h3 className="text-base md:text-lg font-bold text-white">Add Initial Liquidity</h3>
-                        <p className="text-[10px] md:text-xs text-gray-400 mt-1 md:mt-2">Provide liquidity to enable trading for {tokenData.symbol} immediately after launch.</p>
-                      </div>
-
-                      <div>
-                        <label className="text-xs text-gray-400 mb-1 block">Amount to Deposit (ETH)</label>
-                        <div className="relative">
-                          <input type="number" placeholder="0.0" value={liquidity} onChange={(e) => setLiquidity(e.target.value)} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-3 md:py-4 pl-4 pr-16 text-xl md:text-2xl font-mono text-white focus:outline-none focus:border-[#627EEA]" />
-                          <div className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 md:gap-2">
-                            <img src="/logos/ethereum-eth-logo.png" alt="ETH" className="w-4 h-4 md:w-5 md:h-5" onError={(e) => e.currentTarget.style.display = 'none'} />
-                            <span className="text-xs md:text-sm font-bold text-gray-400">ETH</span>
+                        <div>
+                          <label className="text-xs text-gray-400 mb-1 block">Description</label>
+                          <textarea placeholder="What is your token about?" value={tokenData.desc} onChange={(e) => setTokenData({...tokenData, desc: e.target.value})} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-2 md:py-3 px-4 text-sm text-white focus:outline-none focus:border-[#627EEA] h-20 md:h-24 resize-none" />
+                        </div>
+                        <div>
+                          <label className="text-xs text-gray-400 mb-1 block">Token Logo</label>
+                          <div 
+                            onClick={() => fileInputRef.current?.click()}
+                            className="border-2 border-dashed border-white/10 rounded-xl p-4 md:p-6 flex flex-col items-center justify-center cursor-pointer hover:border-[#627EEA]/50 transition bg-black/30 relative overflow-hidden group"
+                          >
+                            {tokenData.logoUrl ? (
+                              <div className="flex flex-col items-center z-10">
+                                <img src={tokenData.logoUrl} alt="Logo Preview" className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover mb-2 border border-white/20" />
+                                <span className="text-xs text-green-400 font-medium">Logo Uploaded</span>
+                                <span className="text-[10px] text-gray-500 mt-1 truncate max-w-[150px] md:max-w-[200px]">{tokenData.logoName}</span>
+                                <span className="text-[10px] text-[#627EEA] mt-2 opacity-0 group-hover:opacity-100 transition">Click to change</span>
+                              </div>
+                            ) : (
+                              <>
+                                <UploadCloud size={20} className="text-gray-500 mb-2" />
+                                <span className="text-xs text-gray-300">Click to upload logo</span>
+                                <span className="text-[10px] text-gray-600 mt-1">SVG, PNG, JPG (max 800x800px)</span>
+                              </>
+                            )}
+                            <input type="file" accept="image/*" ref={fileInputRef} onChange={handleLogoUpload} className="hidden" />
                           </div>
                         </div>
-                      </div>
-
-                      <div className="bg-black/50 border border-white/5 rounded-xl p-3 md:p-4">
-                        <div className="flex justify-between text-[10px] md:text-xs mb-2">
-                          <span className="text-gray-500">Token Supply</span>
-                          <span className="text-white font-mono truncate pl-2">1,000,000,000 {tokenData.symbol}</span>
-                        </div>
-                        <div className="flex justify-between text-[10px] md:text-xs">
-                          <span className="text-gray-500">Pool Creation Fee</span>
-                          <span className="text-green-400 font-mono">Free</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                        <button onClick={() => setLaunchpadStep(1)} className="flex-1 bg-white/5 border border-white/10 text-white py-2.5 md:py-3 rounded-xl font-medium hover:bg-white/10 transition flex items-center justify-center gap-2 text-sm md:text-base">
-                          <ArrowLeft size={16} /> Back
+                        
+                        <button onClick={nextStep} className="w-full bg-[#627EEA] text-white py-2.5 md:py-3 rounded-xl font-bold mt-2 md:mt-4 hover:bg-blue-500 transition text-sm md:text-base">
+                          Continue to Liquidity
                         </button>
-                        <button onClick={nextStep} className="flex-[2] bg-[#627EEA] text-white py-2.5 md:py-3 rounded-xl font-bold hover:bg-blue-500 transition flex items-center justify-center gap-2 text-sm md:text-base">
-                          Connect Wallet to Pay
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
 
-                  {launchpadStep === 3 && (
-                    <motion.div key="step3" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-6 md:py-8">
-                      <div className="w-16 h-16 md:w-20 md:h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
-                        <Check className="text-green-400" size={32} />
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Token Launched!</h3>
-                      <p className="text-xs md:text-sm text-gray-400 mb-6 md:mb-8">Your token {tokenData.symbol} is now live on Ethereum.</p>
-                      
-                      <div className="bg-[#111] border border-white/10 rounded-xl p-3 md:p-4 mb-6 md:mb-8 flex items-center gap-3 md:gap-4 text-left">
-                        {tokenData.logoUrl ? (
-                           <img src={tokenData.logoUrl} alt="logo" className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover" />
-                        ) : (
-                           <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center text-black font-bold">
-                             {tokenData.symbol[0]}
-                           </div>
-                        )}
-                        <div className="truncate">
-                          <p className="text-white font-semibold text-sm md:text-base truncate">{tokenData.name}</p>
-                          <p className="text-[10px] md:text-xs text-gray-500 truncate">{tokenData.symbol} • Created just now</p>
+                    {launchpadStep === 2 && (
+                      <motion.div key="step2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-5 md:space-y-6">
+                        <div className="text-center mb-4 md:mb-6">
+                          <div className="w-12 h-12 md:w-16 md:h-16 bg-[#627EEA]/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <Database className="text-[#627EEA]" size={24} />
+                          </div>
+                          <h3 className="text-base md:text-lg font-bold text-white">Add Initial Liquidity</h3>
+                          <p className="text-[10px] md:text-xs text-gray-400 mt-1 md:mt-2">Provide liquidity to enable trading for {tokenData.symbol} immediately after launch.</p>
                         </div>
-                      </div>
 
-                      <button onClick={() => setIsLaunchpadOpen(false)} className="w-full bg-white text-black py-2.5 md:py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm md:text-base">
-                        View on Explorer
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
+                        <div>
+                          <label className="text-xs text-gray-400 mb-1 block">Amount to Deposit (ETH)</label>
+                          <div className="relative">
+                            <input type="number" placeholder="0.0" value={liquidity} onChange={(e) => setLiquidity(e.target.value)} className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl py-3 md:py-4 pl-4 pr-16 text-xl md:text-2xl font-mono text-white focus:outline-none focus:border-[#627EEA]" />
+                            <div className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 md:gap-2">
+                              <img src="/logos/ethereum-eth-logo.png" alt="ETH" className="w-4 h-4 md:w-5 md:h-5" onError={(e) => e.currentTarget.style.display = 'none'} />
+                              <span className="text-xs md:text-sm font-bold text-gray-400">ETH</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-black/50 border border-white/5 rounded-xl p-3 md:p-4">
+                          <div className="flex justify-between text-[10px] md:text-xs mb-2">
+                            <span className="text-gray-500">Token Supply</span>
+                            <span className="text-white font-mono truncate pl-2">1,000,000,000 {tokenData.symbol}</span>
+                          </div>
+                          <div className="flex justify-between text-[10px] md:text-xs">
+                            <span className="text-gray-500">Pool Creation Fee</span>
+                            <span className="text-green-400 font-mono">Free</span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                          <button onClick={() => setLaunchpadStep(1)} className="flex-1 bg-white/5 border border-white/10 text-white py-2.5 md:py-3 rounded-xl font-medium hover:bg-white/10 transition flex items-center justify-center gap-2 text-sm md:text-base">
+                            <ArrowLeft size={16} /> Back
+                          </button>
+                          <button onClick={nextStep} className="flex-[2] bg-[#627EEA] text-white py-2.5 md:py-3 rounded-xl font-bold hover:bg-blue-500 transition flex items-center justify-center gap-2 text-sm md:text-base">
+                            Connect Wallet to Pay
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {launchpadStep === 3 && (
+                      <motion.div key="step3" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-6 md:py-8">
+                        <div className="w-16 h-16 md:w-20 md:h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+                          <Check className="text-green-400" size={32} />
+                        </div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Token Launched!</h3>
+                        <p className="text-xs md:text-sm text-gray-400 mb-6 md:mb-8">Your token {tokenData.symbol} is now live on Ethereum.</p>
+                        
+                        <div className="bg-[#111] border border-white/10 rounded-xl p-3 md:p-4 mb-6 md:mb-8 flex items-center gap-3 md:gap-4 text-left">
+                          {tokenData.logoUrl ? (
+                             <img src={tokenData.logoUrl} alt="logo" className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover" />
+                          ) : (
+                             <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center text-black font-bold">
+                               {tokenData.symbol[0]}
+                             </div>
+                          )}
+                          <div className="truncate">
+                            <p className="text-white font-semibold text-sm md:text-base truncate">{tokenData.name}</p>
+                            <p className="text-[10px] md:text-xs text-gray-500 truncate">{tokenData.symbol} • Created just now</p>
+                          </div>
+                        </div>
+
+                        <button onClick={() => setIsLaunchpadOpen(false)} className="w-full bg-white text-black py-2.5 md:py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm md:text-base">
+                          View on Explorer
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>

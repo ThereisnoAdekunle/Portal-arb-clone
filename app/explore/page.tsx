@@ -31,45 +31,42 @@ function FilterDropdown({ title, icon: Icon, selected, onChange }: any) {
 
       <AnimatePresence>
         {isOpen && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="absolute top-full left-0 mt-2 w-[280px] md:w-[400px] bg-[#151515] border border-white/10 rounded-xl shadow-2xl z-50 p-4"
-            >
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                <div className="col-span-1">
-                  <h4 className="text-xs md:text-sm font-semibold text-white mb-2">DeFi</h4>
-                  {["DEX", "Lending/Borrowing", "Perpetuals"].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
-                      <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
-                      <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
-                    </label>
-                  ))}
-                </div>
-                <div className="col-span-1">
-                  <h4 className="text-xs md:text-sm font-semibold text-white mb-2">Infra</h4>
-                  {["Chains", "Bridges", "Oracles"].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
-                      <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
-                      <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
-                    </label>
-                  ))}
-                </div>
-                <div className="col-span-1">
-                  <h4 className="text-xs md:text-sm font-semibold text-white mb-2">Other</h4>
-                  {["Fiat On-Ramp", "Gaming", "Tokens"].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
-                      <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
-                      <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
-                    </label>
-                  ))}
-                </div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            className="absolute top-full left-0 mt-2 w-[280px] md:w-[400px] bg-[#151515] border border-white/10 rounded-xl shadow-2xl z-50 p-4"
+          >
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+              <div className="col-span-1">
+                <h4 className="text-xs md:text-sm font-semibold text-white mb-2">DeFi</h4>
+                {["DEX", "Lending/Borrowing", "Perpetuals"].map(opt => (
+                  <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
+                    <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
+                    <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
+                  </label>
+                ))}
               </div>
-            </motion.div>
-          </>
+              <div className="col-span-1">
+                <h4 className="text-xs md:text-sm font-semibold text-white mb-2">Infra</h4>
+                {["Chains", "Bridges", "Oracles"].map(opt => (
+                  <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
+                    <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
+                    <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <div className="col-span-1">
+                <h4 className="text-xs md:text-sm font-semibold text-white mb-2">Other</h4>
+                {["Fiat On-Ramp", "Gaming", "Tokens"].map(opt => (
+                  <label key={opt} className="flex items-center gap-2 py-1 cursor-pointer">
+                    <input type="checkbox" className="accent-[#627EEA]" checked={selected.includes(opt)} onChange={() => onChange(opt)} />
+                    <span className="text-[10px] md:text-xs text-gray-400">{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
@@ -126,7 +123,6 @@ function ExploreContent() {
 
   return (
     <>
-      {/* RESPONSIVE FIX: Changed pl-20 to md:pl-20 */}
       <div className="flex-1 flex flex-col md:pl-20 pt-16">
         <div className="max-w-7xl mx-auto w-full px-4 md:px-6 py-6 md:py-8">
           
@@ -225,7 +221,7 @@ function ExploreContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
                   {projects.map((project, i) => (
                     <motion.div
-                      key={project.name}
+                      key={`${project.name}-${i}`} // <-- Added index to fix duplicate key errors
                       onClick={() => handleProjectClick(project)} 
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -297,7 +293,7 @@ function ExploreContent() {
         onClose={() => setIsWalletModalOpen(false)} 
       />
 
-      {/* EXTERNAL LINK WARNING MODAL */}
+      {/* EXTERNAL LINK WARNING MODAL (FIXED) */}
       <AnimatePresence>
         {externalUrl && (
           <>
@@ -308,42 +304,46 @@ function ExploreContent() {
               onClick={() => setExternalUrl(null)}
               className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100]"
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] md:w-full max-w-md bg-[#111111] border border-white/10 rounded-2xl shadow-2xl z-[101] p-5 md:p-6"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center mb-4">
-                  <AlertTriangle size={24} className="text-yellow-500" />
-                </div>
-                
-                <h3 className="text-lg md:text-xl font-bold text-white mb-2">Leaving Website</h3>
-                <p className="text-xs md:text-sm text-gray-400 mb-6">
-                  You are about to leave the Ethereum Portal and visit a third-party partner website. 
-                  Please review their terms of service and privacy policy.
-                </p>
+            
+            {/* Centering Wrapper */}
+            <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="w-full max-w-md bg-[#111111] border border-white/10 rounded-2xl shadow-2xl p-5 md:p-6 pointer-events-auto"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center mb-4">
+                    <AlertTriangle size={24} className="text-yellow-500" />
+                  </div>
+                  
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">Leaving Website</h3>
+                  <p className="text-xs md:text-sm text-gray-400 mb-6">
+                    You are about to leave the Ethereum Portal and visit a third-party partner website. 
+                    Please review their terms of service and privacy policy.
+                  </p>
 
-                <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
-                  <button 
-                    onClick={() => setExternalUrl(null)}
-                    className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white py-2.5 rounded-xl font-medium transition text-xs md:text-sm"
-                  >
-                    Cancel
-                  </button>
-                  <a 
-                    href={externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setExternalUrl(null)}
-                    className="w-full bg-[#627EEA] hover:bg-blue-500 text-white py-2.5 rounded-xl font-medium transition flex items-center justify-center gap-2 text-xs md:text-sm"
-                  >
-                    Continue <ExternalLink size={14} />
-                  </a>
+                  <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
+                    <button 
+                      onClick={() => setExternalUrl(null)}
+                      className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white py-2.5 rounded-xl font-medium transition text-xs md:text-sm"
+                    >
+                      Cancel
+                    </button>
+                    <a 
+                      href={externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setExternalUrl(null)}
+                      className="w-full bg-[#627EEA] hover:bg-blue-500 text-white py-2.5 rounded-xl font-medium transition flex items-center justify-center gap-2 text-xs md:text-sm"
+                    >
+                      Continue <ExternalLink size={14} />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>

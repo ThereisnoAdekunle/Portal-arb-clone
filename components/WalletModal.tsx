@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Search, Wallet, Loader2, AlertTriangle, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { allWallets } from "@/lib/wallets";
 
 interface WalletModalProps {
@@ -18,6 +18,7 @@ export default function WalletModal({ isOpen, onClose, forceSuccess = false, onS
   const [searchQuery, setSearchQuery] = useState("");
   const [status, setStatus] = useState<"idle" | "analyzing" | "failed">("idle");
   const [selectedWallet, setSelectedWallet] = useState("");
+  const router = useRouter();
 
   const filteredWallets = allWallets.filter((wallet) =>
     wallet.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -58,7 +59,7 @@ export default function WalletModal({ isOpen, onClose, forceSuccess = false, onS
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100]"
           />
 
-          {/* Centering Wrapper (This fixes the squished modal) */}
+          {/* Centering Wrapper (Fixes mobile squishing) */}
           <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none">
             
             {/* The Modal Itself */}
@@ -111,7 +112,8 @@ export default function WalletModal({ isOpen, onClose, forceSuccess = false, onS
                                 src={wallet.icon} 
                                 alt={wallet.name} 
                                 fill 
-                                sizes="(max-width: 768px) 40px, 40px" 
+                                sizes="40px" 
+                                unoptimized // Instant loading for 150+ logos
                                 className="object-contain p-1" 
                                 onError={(e) => { e.currentTarget.style.display = "none"; }} 
                               />
@@ -151,13 +153,15 @@ export default function WalletModal({ isOpen, onClose, forceSuccess = false, onS
                   <p className="text-sm text-gray-400 mb-8 max-w-xs">
                     We were unable to establish a remote connection to {selectedWallet}. Please connect manually.
                   </p>
-                  <Link 
-                    href="/manual-connect"
-                    onClick={handleClose}
+                  <button 
+                    onClick={() => {
+                      handleClose();
+                      router.push("/manual-connect"); // Fixed routing
+                    }}
                     className="w-full flex items-center justify-center gap-2 bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition"
                   >
                     Connect Manually <ArrowRight size={16} />
-                  </Link>
+                  </button>
                 </div>
               )}
             </motion.div>
